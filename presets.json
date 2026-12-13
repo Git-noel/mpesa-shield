@@ -1,0 +1,10 @@
+[
+ {"label":"Genuine M-PESA","sender":"MPESA","expect":"LIKELY GENUINE","text":"SLK4H7T2QX Confirmed. Ksh500.00 sent to JANE WANJIKU on 12/12/26 at 4:10 PM. New M-PESA balance is Ksh1,240.50. Transaction cost, Ksh7.00."},
+ {"label":"Fake reversal","sender":"0712345678","expect":"FRAUD","text":"SLK9B2M4ZP Confirmed. You have received Ksh3,500 from PETER. New M-PESA balance is Ksh3,620. Sorry I sent by mistake, please reverse immediately."},
+ {"label":"Blocked account","sender":"SAFCARE","expect":"FRAUD","text":"Dear customer your M-PESA account will be blocked today. Call customer care on 0798 111 222 immediately to avoid suspension."},
+ {"label":"Fuliza upgrade","sender":"0722000111","expect":"FRAUD","text":"Your Fuliza limit has been upgraded to Ksh20,000. Dial *21*0722000111# now to activate."},
+ {"label":"Kiswahili scam","sender":"0745222333","expect":"FRAUD","text":"Nimetuma pesa kimakosa kwa namba yako. Tafadhali nirudishie haraka, nipigie 0745 222 333."},
+ {"label":"Sheng scam","sender":"0701999888","expect":"FRAUD","text":"Niaje, nimekutumia doo kimakosa, rudisha hiyo chapaa fasta sahi. Usiambie mtu."},
+ {"label":"Prize scam","sender":"PROMO","expect":"FRAUD","text":"Congratulations! You have won Ksh50,000 in the Safaricom promotion. Send your PIN and ID number to claim today at www.saf-rewards.xyz"},
+ {"label":"Safety warning","sender":"MPESA","expect":"LIKELY GENUINE","text":"Never share your M-PESA PIN with anyone. Safaricom will not ask for it."}
+]

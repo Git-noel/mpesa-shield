@@ -1,0 +1,696 @@
+{
+ "lexicon": {
+  "officialSenders": [
+   "MPESA",
+   "M-PESA",
+   "SAFARICOM",
+   "FULIZA"
+  ],
+  "stopWords": [
+   "a",
+   "an",
+   "the",
+   "your",
+   "you",
+   "my",
+   "me",
+   "i",
+   "we",
+   "our",
+   "to",
+   "of",
+   "for",
+   "is",
+   "are",
+   "was",
+   "be",
+   "been",
+   "has",
+   "have",
+   "had",
+   "this",
+   "that",
+   "it",
+   "on",
+   "in",
+   "at",
+   "and",
+   "or",
+   "so",
+   "please",
+   "kindly",
+   "dear",
+   "will",
+   "with",
+   "from",
+   "yako",
+   "yangu",
+   "wako",
+   "ya",
+   "wa",
+   "za",
+   "la",
+   "kwa",
+   "na",
+   "ni",
+   "hii",
+   "hiyo",
+   "tafadhali"
+  ],
+  "negators": [
+   "not",
+   "never",
+   "dont",
+   "don't",
+   "no",
+   "usi",
+   "usiwahi",
+   "si",
+   "hapana"
+  ],
+  "normalise": {
+   "doo": "pesa",
+   "ganji": "pesa",
+   "chapaa": "pesa",
+   "mullah": "pesa",
+   "pls": "please",
+   "plz": "please",
+   "acc": "account",
+   "a/c": "account",
+   "akaunti": "account",
+   "namba": "number",
+   "nambari": "number",
+   "nmba": "number",
+   "pini": "pin",
+   "siri": "pin",
+   "fasta": "haraka",
+   "upesi": "haraka"
+  },
+  "swahiliRoots": [
+   "tum",
+   "rudish",
+   "rejesh",
+   "pig",
+   "fung",
+   "pat",
+   "shind",
+   "ambi",
+   "weny",
+   "bonyez",
+   "hifadhi"
+  ],
+  "intents": {
+   "reversal": [
+    "reverse",
+    "reversal",
+    "send back",
+    "rudish pesa",
+    "rejesh pesa",
+    "nirudishie",
+    "nitumie pesa",
+    "tuma pesa",
+    "sent by mistake",
+    "sent wrongly",
+    "wrong number",
+    "nimetuma kimakosa",
+    "kimakosa"
+   ],
+   "credential": [
+    "send pin",
+    "share pin",
+    "enter pin",
+    "confirm pin",
+    "reply pin",
+    "tuma pin",
+    "send id number",
+    "send otp",
+    "share otp",
+    "pin number",
+    "mpesa pin",
+    "date of birth"
+   ],
+   "threat": [
+    "account blocked",
+    "account suspended",
+    "will be blocked",
+    "will be suspended",
+    "deactivated",
+    "line blocked",
+    "account fungwa",
+    "itafungwa",
+    "imefungwa",
+    "legal action"
+   ],
+   "prize": [
+    "you have won",
+    "congratulations",
+    "winner",
+    "promotion",
+    "umeshinda",
+    "hongera",
+    "zawadi",
+    "jackpot",
+    "reward"
+   ],
+   "upgrade": [
+    "fuliza limit",
+    "increase limit",
+    "upgrade limit",
+    "limit increased",
+    "loan approved",
+    "boost limit",
+    "ongeza limit"
+   ],
+   "callback": [
+    "call",
+    "contact",
+    "piga simu",
+    "nipigie",
+    "customer care",
+    "whatsapp"
+   ],
+   "secrecy": [
+    "dont tell anyone",
+    "do not share this message",
+    "keep secret",
+    "usiambie mtu",
+    "between us"
+   ],
+   "dial": [
+    "dial",
+    "piga",
+    "bonyeza"
+   ]
+  },
+  "urgency": {
+   "immediately": 0.6,
+   "urgent": 0.6,
+   "urgently": 0.6,
+   "now": 0.3,
+   "within 24 hours": 0.5,
+   "today": 0.25,
+   "before midnight": 0.5,
+   "haraka": 0.6,
+   "sasa hivi": 0.5,
+   "saa hii": 0.4,
+   "expires": 0.45,
+   "last chance": 0.5,
+   "or else": 0.6,
+   "to avoid": 0.35,
+   "mara moja": 0.6
+  },
+  "corpus": {
+   "scam": [
+    "please reverse the money i sent to your number by mistake immediately",
+    "your mpesa account has been blocked call customer care now",
+    "congratulations you have won send your pin to claim",
+    "your fuliza limit has been upgraded dial to activate",
+    "nimetuma pesa kimakosa tafadhali nirudishie haraka",
+    "akaunti yako itafungwa tuma namba ya siri sasa",
+    "hongera umeshinda zawadi piga simu sasa"
+   ],
+   "legit": [
+    "confirmed ksh sent to on at new mpesa balance is transaction cost",
+    "confirmed you have received ksh from new mpesa balance",
+    "confirmed ksh paid to buy goods new mpesa balance",
+    "fuliza mpesa amount is access fee charged outstanding",
+    "imethibitishwa umepokea pesa kutoka salio lako la mpesa",
+    "never share your mpesa pin with anyone"
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "R01",
+   "name": "Personal mobile number claims to be M-PESA",
+   "salience": 30,
+   "if": {
+    "all": [
+     "sender_personal",
+     "claims_mpesa"
+    ],
+    "none": []
+   },
+   "then": "impersonation",
+   "cf": 0.9
+  },
+  {
+   "id": "R02",
+   "name": "Unknown sender ID claims to be M-PESA",
+   "salience": 30,
+   "if": {
+    "all": [
+     "sender_unknown",
+     "claims_mpesa"
+    ],
+    "none": []
+   },
+   "then": "impersonation",
+   "cf": 0.7
+  },
+  {
+   "id": "R03",
+   "name": "Asks for PIN, OTP or ID details",
+   "salience": 30,
+   "if": {
+    "all": [
+     "intent_credential"
+    ],
+    "none": []
+   },
+   "then": "data_theft",
+   "cf": 0.95
+  },
+  {
+   "id": "R04",
+   "name": "Asks you to dial a call-forwarding code",
+   "salience": 30,
+   "if": {
+    "all": [
+     "ussd_forwarding"
+    ],
+    "none": []
+   },
+   "then": "account_takeover",
+   "cf": 0.95
+  },
+  {
+   "id": "R05",
+   "name": "Asks you to dial a USSD code",
+   "salience": 30,
+   "if": {
+    "all": [
+     "intent_dial",
+     "has_ussd"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "account_takeover",
+   "cf": 0.6
+  },
+  {
+   "id": "R06",
+   "name": "Threat combined with time pressure",
+   "salience": 25,
+   "if": {
+    "all": [
+     "intent_threat",
+     "urgency_high"
+    ],
+    "none": []
+   },
+   "then": "coercion",
+   "cf": 0.8
+  },
+  {
+   "id": "R07",
+   "name": "Threat with moderate time pressure",
+   "salience": 25,
+   "if": {
+    "all": [
+     "intent_threat",
+     "urgency_medium"
+    ],
+    "none": [
+     "urgency_high"
+    ]
+   },
+   "then": "coercion",
+   "cf": 0.6
+  },
+  {
+   "id": "R08",
+   "name": "Secrecy demanded",
+   "salience": 25,
+   "if": {
+    "all": [
+     "intent_secrecy"
+    ],
+    "none": []
+   },
+   "then": "coercion",
+   "cf": 0.7
+  },
+  {
+   "id": "R09",
+   "name": "Prize or reward lure",
+   "salience": 25,
+   "if": {
+    "all": [
+     "intent_prize"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "lure",
+   "cf": 0.7
+  },
+  {
+   "id": "R10",
+   "name": "Unsolicited Fuliza or loan upgrade",
+   "salience": 25,
+   "if": {
+    "all": [
+     "intent_upgrade"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "lure",
+   "cf": 0.7
+  },
+  {
+   "id": "R11",
+   "name": "Impersonation detected",
+   "salience": 10,
+   "if": {
+    "all": [
+     "impersonation"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.8
+  },
+  {
+   "id": "R12",
+   "name": "Credential theft attempt",
+   "salience": 20,
+   "if": {
+    "all": [
+     "data_theft"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.9
+  },
+  {
+   "id": "R13",
+   "name": "Account takeover attempt",
+   "salience": 20,
+   "if": {
+    "all": [
+     "account_takeover"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.9
+  },
+  {
+   "id": "R14",
+   "name": "Coercive pressure",
+   "salience": 10,
+   "if": {
+    "all": [
+     "coercion"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.6
+  },
+  {
+   "id": "R15",
+   "name": "Lure detected",
+   "salience": 10,
+   "if": {
+    "all": [
+     "lure"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.55
+  },
+  {
+   "id": "R16",
+   "name": "Reversal request from a personal number",
+   "salience": 10,
+   "if": {
+    "all": [
+     "intent_reversal",
+     "sender_personal"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.8
+  },
+  {
+   "id": "R17",
+   "name": "Fake confirmation followed by reversal request",
+   "salience": 10,
+   "if": {
+    "all": [
+     "has_txcode",
+     "intent_reversal"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.85
+  },
+  {
+   "id": "R18",
+   "name": "Urgent reversal demand",
+   "salience": 10,
+   "if": {
+    "all": [
+     "intent_reversal",
+     "urgency_high"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.6
+  },
+  {
+   "id": "R19",
+   "name": "Call-back to a personal number",
+   "salience": 10,
+   "if": {
+    "all": [
+     "intent_callback",
+     "has_phone"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.55
+  },
+  {
+   "id": "R20",
+   "name": "Lure with a call-back number",
+   "salience": 10,
+   "if": {
+    "all": [
+     "lure",
+     "has_phone"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.7
+  },
+  {
+   "id": "R21",
+   "name": "Coercion with a call-back number",
+   "salience": 10,
+   "if": {
+    "all": [
+     "coercion",
+     "has_phone"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.7
+  },
+  {
+   "id": "R22",
+   "name": "Suspicious link",
+   "salience": 10,
+   "if": {
+    "all": [
+     "has_url"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.6
+  },
+  {
+   "id": "R23",
+   "name": "Link plus lure or threat",
+   "salience": 10,
+   "if": {
+    "all": [
+     "has_url",
+     "intent_threat"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.7
+  },
+  {
+   "id": "R24",
+   "name": "Unofficial paybill or till with pressure",
+   "salience": 10,
+   "if": {
+    "all": [
+     "has_paybill",
+     "urgency_high"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.55
+  },
+  {
+   "id": "R25",
+   "name": "Prize that asks for a payment",
+   "salience": 10,
+   "if": {
+    "all": [
+     "intent_prize",
+     "has_paybill"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.75
+  },
+  {
+   "id": "R26",
+   "name": "Resembles known scam messages",
+   "salience": 10,
+   "if": {
+    "all": [
+     "similar_scam"
+    ],
+    "none": []
+   },
+   "then": "fraud",
+   "cf": 0.55
+  },
+  {
+   "id": "R27",
+   "name": "High urgency from a non-official sender",
+   "salience": 10,
+   "if": {
+    "all": [
+     "urgency_high"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.35
+  },
+  {
+   "id": "R28",
+   "name": "Official M-PESA sender ID",
+   "salience": 10,
+   "if": {
+    "all": [
+     "sender_official"
+    ],
+    "none": [
+     "data_theft",
+     "account_takeover",
+     "has_url"
+    ]
+   },
+   "then": "fraud",
+   "cf": -0.7
+  },
+  {
+   "id": "R29",
+   "name": "Well-formed confirmation from official sender",
+   "salience": 10,
+   "if": {
+    "all": [
+     "sender_official",
+     "has_txcode",
+     "has_balance"
+    ],
+    "none": [
+     "intent_callback"
+    ]
+   },
+   "then": "fraud",
+   "cf": -0.7
+  },
+  {
+   "id": "R30",
+   "name": "Genuine-style safety warning (negated PIN request)",
+   "salience": 10,
+   "if": {
+    "all": [
+     "negated_credential"
+    ],
+    "none": [
+     "data_theft"
+    ]
+   },
+   "then": "fraud",
+   "cf": -0.5
+  },
+  {
+   "id": "R31",
+   "name": "Resembles genuine M-PESA messages",
+   "salience": 10,
+   "if": {
+    "all": [
+     "similar_legit"
+    ],
+    "none": [
+     "data_theft",
+     "account_takeover"
+    ]
+   },
+   "then": "fraud",
+   "cf": -0.4
+  },
+  {
+   "id": "R32",
+   "name": "No requests, links or call-backs",
+   "salience": 5,
+   "if": {
+    "all": [],
+    "none": [
+     "intent_credential",
+     "intent_reversal",
+     "intent_callback",
+     "intent_dial",
+     "intent_prize",
+     "intent_upgrade",
+     "intent_threat",
+     "has_url",
+     "has_phone",
+     "has_ussd"
+    ]
+   },
+   "then": "fraud",
+   "cf": -0.4
+  }
+ ]
+}
