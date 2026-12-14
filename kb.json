@@ -217,6 +217,208 @@
     "imethibitishwa umepokea pesa kutoka salio lako la mpesa",
     "never share your mpesa pin with anyone"
    ]
+  },
+  "pos": {
+   "PRON": [
+    "i",
+    "you",
+    "he",
+    "she",
+    "it",
+    "we",
+    "they",
+    "me",
+    "him",
+    "her",
+    "us",
+    "them",
+    "my",
+    "your",
+    "his",
+    "our",
+    "their",
+    "mimi",
+    "wewe",
+    "yeye",
+    "sisi"
+   ],
+   "DET": [
+    "a",
+    "an",
+    "the",
+    "this",
+    "that",
+    "these",
+    "those",
+    "any",
+    "some",
+    "all",
+    "no",
+    "hii",
+    "hiyo",
+    "hizo",
+    "yako",
+    "yangu",
+    "wako"
+   ],
+   "ADP": [
+    "to",
+    "of",
+    "for",
+    "from",
+    "in",
+    "on",
+    "at",
+    "by",
+    "with",
+    "within",
+    "before",
+    "after",
+    "into",
+    "kwa",
+    "ya",
+    "wa",
+    "za",
+    "la",
+    "katika"
+   ],
+   "CONJ": [
+    "and",
+    "or",
+    "but",
+    "so",
+    "if",
+    "because",
+    "ama",
+    "na",
+    "lakini",
+    "ili"
+   ],
+   "AUX": [
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "has",
+    "have",
+    "had",
+    "will",
+    "would",
+    "can",
+    "could",
+    "may",
+    "might",
+    "must",
+    "do",
+    "does",
+    "did",
+    "am"
+   ],
+   "VERB": [
+    "send",
+    "sent",
+    "receive",
+    "received",
+    "call",
+    "reply",
+    "share",
+    "enter",
+    "confirm",
+    "reverse",
+    "dial",
+    "click",
+    "claim",
+    "buy",
+    "pay",
+    "paid",
+    "withdraw",
+    "give",
+    "block",
+    "blocked",
+    "verify",
+    "update",
+    "upgrade",
+    "explain",
+    "help",
+    "lend",
+    "win",
+    "won",
+    "stop",
+    "keep",
+    "tell",
+    "contact",
+    "activate",
+    "avoid",
+    "refund"
+   ],
+   "ADJ": [
+    "new",
+    "broken",
+    "free",
+    "urgent",
+    "official",
+    "safe",
+    "wrong",
+    "dear",
+    "lost"
+   ],
+   "ADV": [
+    "now",
+    "today",
+    "tomorrow",
+    "later",
+    "immediately",
+    "never",
+    "not",
+    "please",
+    "kindly",
+    "sasa",
+    "haraka",
+    "leo",
+    "kesho"
+   ],
+   "INTJ": [
+    "hi",
+    "hello",
+    "congratulations",
+    "niaje",
+    "sasa",
+    "mambo",
+    "hongera"
+   ],
+   "NOUN": [
+    "pin",
+    "otp",
+    "id",
+    "sms",
+    "mpesa",
+    "money",
+    "account",
+    "number",
+    "phone",
+    "code",
+    "balance",
+    "customer",
+    "care",
+    "line",
+    "ksh",
+    "kes"
+   ]
+  },
+  "requestPatterns": {
+   "money_request": [
+    "\\b(send|tuma|nitumie|tumia)\\b[^.!?]{0,30}?\\b(to|kwa)\\s+(this|my|hii)\\s+(number|namba|line|till)\\b",
+    "\\bsend\\b\\s+(me\\s+)?(ksh\\.?\\s*)?\\d{2,}",
+    "\\b(send me|nitumie|nisaidie na|saidia na)\\b[^.!?]{0,15}?(\\d{2,}|money|pesa|doo|cash|fare)",
+    "\\b(help|assist|lend)\\b( me)?[^.!?]{0,15}?\\b(with )?(\\d{2,}|money|cash|fare)\\b"
+   ],
+   "pretext": [
+    "\\b(phone|simu)\\b[^.!?]{0,20}?\\b(broken|spoilt|off|lost|imeharibika|imeibiwa|imepotea)\\b",
+    "\\b(new number|namba mpya)\\b",
+    "\\b(will explain|explain later|nitaeleza)\\b"
+   ]
   }
  },
  "rules": [
@@ -664,7 +866,8 @@
     ],
     "none": [
      "data_theft",
-     "account_takeover"
+     "account_takeover",
+     "money_request"
     ]
    },
    "then": "fraud",
@@ -686,11 +889,44 @@
      "intent_threat",
      "has_url",
      "has_phone",
-     "has_ussd"
+     "has_ussd",
+     "money_request",
+     "pretext"
     ]
    },
    "then": "fraud",
    "cf": -0.4
+  },
+  {
+   "id": "R33",
+   "name": "Unverified sender asks for money",
+   "salience": 20,
+   "if": {
+    "all": [
+     "money_request"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.45
+  },
+  {
+   "id": "R34",
+   "name": "Money request with a cover story",
+   "salience": 22,
+   "if": {
+    "all": [
+     "money_request",
+     "pretext"
+    ],
+    "none": [
+     "sender_official"
+    ]
+   },
+   "then": "fraud",
+   "cf": 0.7
   }
  ]
 }
